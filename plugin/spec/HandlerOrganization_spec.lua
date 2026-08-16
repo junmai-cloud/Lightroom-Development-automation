@@ -44,6 +44,43 @@ describe("HandlerOrganization.setRating", function()
     end)
 end)
 
+describe("HandlerOrganization.setColorLabel", function()
+    it("sets a color label on found photos", function()
+        local p1 = helper.fakePhoto({ id = "1", path = "/a.jpg", colorNameForLabel = "none" })
+        local p2 = helper.fakePhoto({ id = "2", path = "/b.jpg", colorNameForLabel = "none" })
+        local _, Handler = setup({ photos = { p1, p2 } })
+
+        local r = Handler.setColorLabel({ photo_ids = { "1", "2" }, color = "purple" })
+
+        assert.is_true(r.success)
+        assert.are.equal(2, r.updated)
+        assert.are.equal("purple", p1.getRawMetadata(p1, "colorNameForLabel"))
+        assert.are.equal("purple", p2.getRawMetadata(p2, "colorNameForLabel"))
+    end)
+
+    it("accepts none to clear a color label", function()
+        local p1 = helper.fakePhoto({ id = "1", path = "/a.jpg", colorNameForLabel = "red" })
+        local _, Handler = setup({ photos = { p1 } })
+
+        local r = Handler.setColorLabel({ photo_ids = { "1" }, color = "none" })
+
+        assert.are.equal(1, r.updated)
+        assert.are.equal("none", p1.getRawMetadata(p1, "colorNameForLabel"))
+    end)
+
+    it("validates color names", function()
+        local _, Handler = setup({})
+        assert.has_error(function() Handler.setColorLabel({ photo_ids = { "1" }, color = "grey" }) end)
+        assert.has_error(function() Handler.setColorLabel({ photo_ids = { "1" } }) end)
+    end)
+
+    it("requires photo_ids", function()
+        local _, Handler = setup({})
+        assert.has_error(function() Handler.setColorLabel({ color = "red" }) end)
+        assert.has_error(function() Handler.setColorLabel({ photo_ids = {}, color = "red" }) end)
+    end)
+end)
+
 describe("HandlerOrganization.setKeywords", function()
     it("adds keywords to the photo via createKeyword", function()
         local p1 = helper.fakePhoto({ id = "1", path = "/a.jpg", keywords = {} })

@@ -161,6 +161,7 @@ If you'd rather drop the plugin in by hand:
 | `add_to_collection` | Add photos to a named collection. |
 | `set_keywords` | Add or remove keywords on photos. |
 | `set_rating` | Set 0-5 star rating on photos. |
+| `set_color_label` | Set the red, yellow, green, blue, purple, or none color label on photos. |
 | `import_photos` | Import a file or folder into the catalog. |
 | `export_photos` | Export with format / quality / dimensions. |
 | `list_develop_presets` | Discover available Develop presets. |

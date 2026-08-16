@@ -13,6 +13,7 @@ const EXPECTED_TOOL_NAMES = [
   'add_to_collection',
   'set_keywords',
   'set_rating',
+  'set_color_label',
   'import_photos',
   'export_photos',
   'list_develop_presets',
@@ -22,8 +23,8 @@ const EXPECTED_TOOL_NAMES = [
 ] as const;
 
 describe('TOOL_DEFINITIONS', () => {
-  it('contains exactly 14 tools', () => {
-    expect(TOOL_DEFINITIONS).toHaveLength(14);
+  it('contains exactly 15 tools', () => {
+    expect(TOOL_DEFINITIONS).toHaveLength(15);
   });
 
   it('tool names are unique', () => {
@@ -79,6 +80,7 @@ describe('tool required fields', () => {
     ['add_to_collection', ['collection_name', 'photo_ids']],
     ['set_keywords', ['photo_ids']],
     ['set_rating', ['photo_ids', 'rating']],
+    ['set_color_label', ['photo_ids', 'color']],
     ['import_photos', ['source_path']],
     ['export_photos', ['photo_ids', 'destination']],
     ['apply_develop_preset', ['photo_ids', 'preset_name']],
@@ -106,11 +108,21 @@ describe('set_keywords schema', () => {
   });
 });
 
+describe('set_color_label schema', () => {
+  it('restricts labels to Lightroom color names', () => {
+    const tool = TOOL_DEFINITIONS.find((t) => t.name === 'set_color_label');
+    const properties = tool?.inputSchema.properties as Record<string, { enum?: readonly string[] }>;
+
+    expect(properties.color.enum).toEqual(['red', 'yellow', 'green', 'blue', 'purple', 'none']);
+  });
+});
+
 describe('photo array schema', () => {
   it.each([
     ['add_to_collection', 'photo_ids'],
     ['set_keywords', 'photo_ids'],
     ['set_rating', 'photo_ids'],
+    ['set_color_label', 'photo_ids'],
     ['export_photos', 'photo_ids'],
     ['apply_develop_preset', 'photo_ids'],
     ['copy_develop_settings', 'target_ids'],

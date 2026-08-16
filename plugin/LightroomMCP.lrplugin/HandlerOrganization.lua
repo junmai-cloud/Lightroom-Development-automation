@@ -5,6 +5,14 @@ local Log = require 'Log'
 
 local OrganizationHandler = {}
 local MAX_KEYWORDS_PER_REQUEST = 1000
+local VALID_COLOR_LABELS = {
+    red = true,
+    yellow = true,
+    green = true,
+    blue = true,
+    purple = true,
+    none = true,
+}
 
 local function validateKeywordLimit(keywords, fieldName)
     if keywords and #keywords > MAX_KEYWORDS_PER_REQUEST then
@@ -117,6 +125,43 @@ function OrganizationHandler.setRating(args)
         updated = updatedCount,
         rating = args.rating,
         message = string.format("Set rating to %d for %d photos", args.rating, updatedCount)
+    }
+end
+
+function OrganizationHandler.setColorLabel(args)
+    if not args.photo_ids or #args.photo_ids == 0 then
+        error("photo_ids is required")
+    end
+
+    if type(args.color) ~= "string" then
+        error("color is required")
+    end
+
+    local color = string.lower(args.color)
+    if not VALID_COLOR_LABELS[color] then
+        error("color must be one of red, yellow, green, blue, purple, none")
+    end
+
+    local catalog = LrApplication.activeCatalog()
+    local updatedCount = 0
+
+    catalog:withWriteAccessDo("Set Color Label", function()
+        local resolved = PhotoLookup.resolveMany(catalog, args.photo_ids)
+        for _, entry in ipairs(resolved) do
+            if entry.photo then
+                entry.photo:setRawMetadata('colorNameForLabel', color)
+                updatedCount = updatedCount + 1
+            end
+        end
+    end)
+
+    Log.info(string.format("Set color label to %s for %d photos", color, updatedCount))
+
+    return {
+        success = true,
+        updated = updatedCount,
+        color = color,
+        message = string.format("Set color label to %s for %d photos", color, updatedCount)
     }
 end
 

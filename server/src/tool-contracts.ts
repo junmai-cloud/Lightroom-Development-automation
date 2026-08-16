@@ -11,6 +11,7 @@ export interface ToolContract {
 
 const MAX_BULK_PHOTO_IDS = 1000;
 const MAX_KEYWORDS = 1000;
+const COLOR_LABELS = ["red", "yellow", "green", "blue", "purple", "none"] as const;
 
 export const DEVELOP_SETTING_KEYS = [
   "WhiteBalance",
@@ -243,6 +244,24 @@ export const TOOL_CONTRACTS: ToolContract[] = [
         },
       },
       required: ["photo_ids", "rating"],
+    },
+  },
+  {
+    name: "set_color_label",
+    luaHandler: "HandlerOrganization.setColorLabel",
+    description: "Set Lightroom Classic color label for photos",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        photo_ids: photoIdArray("Array of photo IDs or file paths"),
+        color: {
+          type: "string",
+          enum: COLOR_LABELS,
+          description: "Color label: red, yellow, green, blue, purple, or none",
+        },
+      },
+      required: ["photo_ids", "color"],
     },
   },
   {

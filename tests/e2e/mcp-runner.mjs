@@ -271,9 +271,9 @@ async function main() {
   const ctx = {};
 
   if (mode === "read" || mode === "all") {
-    await run("tools/list returns 14 tools", async () => {
+    await run("tools/list returns 15 tools", async () => {
       const tools = await c.listTools();
-      checkEq("tool count", tools.tools.length, 14);
+      checkEq("tool count", tools.tools.length, 15);
     });
 
     await run("list_collections smoke", async () => {

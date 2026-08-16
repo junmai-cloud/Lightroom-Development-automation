@@ -132,6 +132,7 @@ local DISPATCH = {
     get_photo_metadata = HandlerMetadata.getPhotoMetadata,
     set_keywords = HandlerOrganization.setKeywords,
     set_rating = HandlerOrganization.setRating,
+    set_color_label = HandlerOrganization.setColorLabel,
     import_photos = HandlerImport.importPhotos,
     export_photos = HandlerExport.exportPhotos,
     get_selected_photos = HandlerSelection.getSelectedPhotos,

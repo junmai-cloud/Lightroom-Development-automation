@@ -83,7 +83,7 @@ node tests/e2e/mcp-runner.mjs read
 
 **What it covers**
 
-- `tools/list` returns 14 tools (matches `server/src/index.ts`)
+- `tools/list` returns 15 tools (matches `server/src/index.ts`)
 - `list_collections` — paginated, count + array shape
 - `get_selected_photos` — paginated, array shape (works whether something is selected or not; falls back to filmstrip)
 - `search_photos` no-filter — returns first N photos

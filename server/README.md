@@ -47,6 +47,9 @@ lightroom-mcp install-plugin     Copy plugin into Lightroom Modules folder
 Full documentation, architecture notes, and the Lightroom plugin live at
 <https://github.com/Automaat/lightroom-mcp>.
 
+The `set_color_label` tool accepts `red`, `yellow`, `green`, `blue`, `purple`,
+or `none` and writes the Lightroom Classic color label through the SDK.
+
 ## License
 
 MIT
